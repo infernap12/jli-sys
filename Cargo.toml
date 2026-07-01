@@ -1,0 +1,13 @@
+[package]
+name = "jli-sys"
+version = "0.1.0"
+edition = "2024"
+publish = ["nexus"]
+
+[features]
+# Re-run bindgen and overwrite the committed `src/bindings.rs`.
+# Off by default so ordinary builds need no libclang/bindgen toolchain.
+regenerate = ["dep:bindgen"]
+
+[build-dependencies]
+bindgen = { version = "0.72.1", optional = true }
